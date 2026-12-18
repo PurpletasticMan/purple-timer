@@ -1,0 +1,44 @@
+{
+	"purpletimer.button": "Timer",
+	"purpletimer.button.tooltip": "Purple Timer",
+	"purpletimer.screen.timer": "Timer",
+	"purpletimer.screen.settings": "Timer Settings",
+	"purpletimer.screen.server": "Timer Server Controls",
+
+	"purpletimer.on": "ON",
+	"purpletimer.off": "OFF",
+
+	"purpletimer.timer.title": "Timer:",
+	"purpletimer.timer.start": "START",
+	"purpletimer.timer.stop": "STOP",
+	"purpletimer.timer.settings": "SETTINGS",
+	"purpletimer.timer.server": "SERVER",
+	"purpletimer.timer.idle": "Set a time, then press START",
+	"purpletimer.timer.running": "Running: %s",
+	"purpletimer.timer.running_server": "Server timer: %s",
+	"purpletimer.timer.finished": "Time's up!",
+
+	"purpletimer.settings.title": "Settings:",
+	"purpletimer.settings.color": "Color:",
+	"purpletimer.settings.nickname": "Nickname:",
+	"purpletimer.settings.hud": "Show timer on screen: %s",
+	"purpletimer.settings.sound": "Sound when time is up: %s",
+	"purpletimer.settings.corner": "Timer position: %s",
+	"purpletimer.settings.done": "Done",
+
+	"purpletimer.corner.top_right": "Top right",
+	"purpletimer.corner.top_left": "Top left",
+	"purpletimer.corner.bottom_right": "Bottom right",
+	"purpletimer.corner.bottom_left": "Bottom left",
+
+	"purpletimer.server.title": "Server:",
+	"purpletimer.server.all": "All",
+	"purpletimer.server.no_players": "No players found",
+	"purpletimer.server.hours": "Hours",
+	"purpletimer.server.minutes": "Minutes",
+	"purpletimer.server.seconds": "Seconds",
+	"purpletimer.server.hint_length": "Boxes = timer length",
+	"purpletimer.server.hint_plus": "+ = add more time",
+	"purpletimer.server.start_selected": "Start Selected",
+	"purpletimer.server.stop_selected": "Stop"
+}

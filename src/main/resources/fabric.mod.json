@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "purpletimer",
+	"version": "${version}",
+	"name": "Purple Timer",
+	"description": "A purple-themed timer for Minecraft. Use it on its own, or install it on a server too and ops can start and manage timers for players. Made by PurpletasticMan.",
+	"authors": [
+		"PurpletasticMan"
+	],
+	"license": "MIT",
+	"icon": "assets/purpletimer/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.purpletasticman.purpletimer.PurpleTimer"
+		],
+		"client": [
+			"com.purpletasticman.purpletimer.client.PurpleTimerClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "purpletimer.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
