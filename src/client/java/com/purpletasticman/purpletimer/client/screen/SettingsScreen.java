@@ -88,18 +88,18 @@ public class SettingsScreen extends Screen {
 	@Override
 	public void onClose() {
 		TimerConfig.save();
-		this.minecraft.setScreen(parent);
+		this.minecraft.gui.setScreen(parent);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int accent = Theme.accent();
 
 		graphics.text(this.font, Component.translatable("purpletimer.settings.title").withStyle(ChatFormatting.BOLD),
-				left + 12, top + 11, accent, false);
-		graphics.text(this.font, Component.translatable("purpletimer.settings.color"), left + 10, top + 34, Theme.TEXT, false);
-		graphics.text(this.font, Component.translatable("purpletimer.settings.nickname"), left + 158, top + 34, Theme.TEXT, false);
+				left + 12, top + 11, accent);
+		graphics.text(this.font, Component.translatable("purpletimer.settings.color"), left + 10, top + 34, Theme.TEXT);
+		graphics.text(this.font, Component.translatable("purpletimer.settings.nickname"), left + 158, top + 34, Theme.TEXT);
 
 		// little swatch that previews the colour you typed
 		Integer preview = TimerConfig.parseColor(colorBox.getValue());

@@ -19,7 +19,7 @@ public final class PanelWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		Theme.box(graphics, getX(), getY(), getWidth(), getHeight());
 		graphics.fill(getX(), getY(), getX() + getWidth(), getY() + 3, Theme.accent());
 	}

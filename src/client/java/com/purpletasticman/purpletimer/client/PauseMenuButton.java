@@ -51,7 +51,7 @@ public final class PauseMenuButton {
 
 		SpriteIconButton button = SpriteIconButton.builder(
 				Component.translatable("purpletimer.button"),
-				b -> Minecraft.getInstance().setScreen(new TimerScreen(screen)),
+				b -> Minecraft.getInstance().gui.setScreen(new TimerScreen(screen)),
 				true)
 				.width(20)
 				.sprite(ICON, 15, 15)

@@ -4,7 +4,6 @@ import com.purpletasticman.purpletimer.PurpleTimer;
 import com.purpletasticman.purpletimer.util.TimeFormat;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -27,7 +26,7 @@ public final class TimerHud {
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, PurpleTimer.id("timer"), TimerHud::extract);
 	}
 
-	private static void extract(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+	private static void extract(GuiGraphicsExtractor graphics) {
 		TimerConfig config = TimerConfig.get();
 		if (!config.showHud) {
 			return;
@@ -85,8 +84,8 @@ public final class TimerHud {
 		Theme.box(graphics, x, y, width, HEIGHT);
 		HeadRenderer.draw(graphics, mc.player.getUUID(), x + PAD, y + 6, HEAD);
 		int textX = x + PAD + HEAD + PAD;
-		graphics.text(font, name, textX, y + 7, Theme.TEXT, false);
-		graphics.text(font, time, textX, y + 18, timeColor, false);
+		graphics.text(font, name, textX, y + 7, Theme.TEXT);
+		graphics.text(font, time, textX, y + 18, timeColor);
 
 		// thin progress bar along the bottom edge
 		if (!finished && view.durationMs() > 0) {

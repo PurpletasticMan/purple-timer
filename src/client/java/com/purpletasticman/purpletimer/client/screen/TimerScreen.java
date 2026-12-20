@@ -68,16 +68,16 @@ public class TimerScreen extends Screen implements ServerInfoListener {
 				.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD);
 		if (ClientTimer.canUseServerTab()) {
 			int half = (WIDTH - 30) / 2;
-			this.addRenderableWidget(Button.builder(settingsLabel, button -> this.minecraft.setScreen(new SettingsScreen(this)))
+			this.addRenderableWidget(Button.builder(settingsLabel, button -> this.minecraft.gui.setScreen(new SettingsScreen(this)))
 					.bounds(left + 10, bottomY, half, 24)
 					.build());
 			Component serverLabel = Component.translatable("purpletimer.timer.server")
 					.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD);
-			this.addRenderableWidget(Button.builder(serverLabel, button -> this.minecraft.setScreen(new ServerScreen(this)))
+			this.addRenderableWidget(Button.builder(serverLabel, button -> this.minecraft.gui.setScreen(new ServerScreen(this)))
 					.bounds(left + 20 + half, bottomY, half, 24)
 					.build());
 		} else {
-			this.addRenderableWidget(Button.builder(settingsLabel, button -> this.minecraft.setScreen(new SettingsScreen(this)))
+			this.addRenderableWidget(Button.builder(settingsLabel, button -> this.minecraft.gui.setScreen(new SettingsScreen(this)))
 					.bounds(left + 10, bottomY, WIDTH - 20, 24)
 					.build());
 		}
@@ -145,15 +145,6 @@ public class TimerScreen extends Screen implements ServerInfoListener {
 		}
 	}
 
-	@Override
-	public void tick() {
-		super.tick();
-		// the timer can finish while this screen is open
-		if (ClientTimer.isLocalRunning() != lastRunningState) {
-			refreshButtons();
-		}
-	}
-
 	/** The server told us something new (for example that we are an op), so show or hide the SERVER button. */
 	@Override
 	public void onServerInfo() {
@@ -162,32 +153,36 @@ public class TimerScreen extends Screen implements ServerInfoListener {
 
 	@Override
 	public void onClose() {
-		this.minecraft.setScreen(parent);
+		this.minecraft.gui.setScreen(parent);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		// the timer can finish while this screen is open, so keep the START / STOP button in sync
+		if (ClientTimer.isLocalRunning() != lastRunningState) {
+			refreshButtons();
+		}
+		super.extractRenderState(graphics);
 		int accent = Theme.accent();
 
 		graphics.text(this.font, Component.translatable("purpletimer.timer.title").withStyle(ChatFormatting.BOLD),
-				left + 12, top + 11, accent, false);
+				left + 12, top + 11, accent);
 
 		if (this.minecraft.player != null) {
 			HeadRenderer.draw(graphics, this.minecraft.player.getUUID(), left + 12, top + 30, 24);
 			String name = TimerConfig.get().displayName(this.minecraft.player.getName().getString());
-			graphics.text(this.font, name, left + 44, top + 38, Theme.TEXT, false);
+			graphics.text(this.font, name, left + 44, top + 38, Theme.TEXT);
 		}
 
 		// the two colons between hours, minutes and seconds, and tiny labels under the boxes
 		for (int i = 0; i < 2; i++) {
 			int colonX = boxX + BOX_WIDTH * (i + 1) + BOX_GAP * i + BOX_GAP / 2 - 1;
-			graphics.text(this.font, ":", colonX, top + 36, accent, false);
+			graphics.text(this.font, ":", colonX, top + 36, accent);
 		}
 		String[] units = {"h", "m", "s"};
 		for (int i = 0; i < 3; i++) {
 			int unitX = boxX + i * (BOX_WIDTH + BOX_GAP) + BOX_WIDTH / 2 - 2;
-			graphics.text(this.font, units[i], unitX, top + 53, Theme.MUTED, false);
+			graphics.text(this.font, units[i], unitX, top + 53, Theme.MUTED);
 		}
 
 		ClientTimer.View view = ClientTimer.view();
@@ -199,6 +194,6 @@ public class TimerScreen extends Screen implements ServerInfoListener {
 			case FINISHED -> Component.translatable("purpletimer.timer.finished");
 		};
 		int statusColor = view.phase() == ClientTimer.Phase.IDLE ? Theme.MUTED : accent;
-		graphics.text(this.font, status, left + 12, top + 74, statusColor, false);
+		graphics.text(this.font, status, left + 12, top + 74, statusColor);
 	}
 }

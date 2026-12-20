@@ -199,20 +199,20 @@ public class ServerScreen extends Screen implements ServerInfoListener {
 
 	@Override
 	public void onClose() {
-		this.minecraft.setScreen(parent);
+		this.minecraft.gui.setScreen(parent);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int accent = Theme.accent();
 
 		graphics.text(this.font, Component.translatable("purpletimer.server.title").withStyle(ChatFormatting.BOLD),
-				left + 12, top + 11, accent, false);
-		graphics.text(this.font, Component.translatable("purpletimer.server.all"), left + 32, top + 30, Theme.TEXT, false);
+				left + 12, top + 11, accent);
+		graphics.text(this.font, Component.translatable("purpletimer.server.all"), left + 32, top + 30, Theme.TEXT);
 
 		if (players.isEmpty()) {
-			graphics.text(this.font, Component.translatable("purpletimer.server.no_players"), left + 12, top + 50, Theme.MUTED, false);
+			graphics.text(this.font, Component.translatable("purpletimer.server.no_players"), left + 12, top + 50, Theme.MUTED);
 		}
 
 		int first = page * ROWS;
@@ -222,17 +222,17 @@ public class ServerScreen extends Screen implements ServerInfoListener {
 			int y = top + 46 + (i - first) * 20;
 			HeadRenderer.draw(graphics, entry.id(), left + 32, y, 16);
 			// green name = already has a timer running
-			graphics.text(this.font, entry.name(), left + 54, y + 4, entry.running() ? Theme.GREEN : Theme.TEXT, false);
+			graphics.text(this.font, entry.name(), left + 54, y + 4, entry.running() ? Theme.GREEN : Theme.TEXT);
 		}
 		if (players.size() > ROWS) {
 			int pages = (players.size() + ROWS - 1) / ROWS;
-			graphics.text(this.font, (page + 1) + "/" + pages, left + 60, top + 152, Theme.MUTED, false);
+			graphics.text(this.font, (page + 1) + "/" + pages, left + 60, top + 152, Theme.MUTED);
 		}
 
-		graphics.text(this.font, Component.translatable("purpletimer.server.hours"), left + 168, top + 40, Theme.TEXT, false);
-		graphics.text(this.font, Component.translatable("purpletimer.server.minutes"), left + 168, top + 70, Theme.TEXT, false);
-		graphics.text(this.font, Component.translatable("purpletimer.server.seconds"), left + 168, top + 100, Theme.TEXT, false);
-		graphics.text(this.font, Component.translatable("purpletimer.server.hint_length"), left + 168, top + 128, Theme.MUTED, false);
-		graphics.text(this.font, Component.translatable("purpletimer.server.hint_plus"), left + 168, top + 140, Theme.MUTED, false);
+		graphics.text(this.font, Component.translatable("purpletimer.server.hours"), left + 168, top + 40, Theme.TEXT);
+		graphics.text(this.font, Component.translatable("purpletimer.server.minutes"), left + 168, top + 70, Theme.TEXT);
+		graphics.text(this.font, Component.translatable("purpletimer.server.seconds"), left + 168, top + 100, Theme.TEXT);
+		graphics.text(this.font, Component.translatable("purpletimer.server.hint_length"), left + 168, top + 128, Theme.MUTED);
+		graphics.text(this.font, Component.translatable("purpletimer.server.hint_plus"), left + 168, top + 140, Theme.MUTED);
 	}
 }

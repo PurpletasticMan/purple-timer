@@ -85,7 +85,7 @@ public final class ClientTimer {
 	public static void onServerInfo(ServerInfoPayload payload) {
 		serverOp = payload.op();
 		players = payload.players();
-		if (Minecraft.getInstance().screen instanceof ServerInfoListener listener) {
+		if (Minecraft.getInstance().gui.screen() instanceof ServerInfoListener listener) {
 			listener.onServerInfo();
 		}
 	}
@@ -144,7 +144,7 @@ public final class ClientTimer {
 		finishedAt = System.currentTimeMillis();
 		finishedFromServer = fromServer;
 		if (TimerConfig.get().playSound && client.getSoundManager() != null) {
-			client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0F));
+			client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.2F, 1.0F));
 		}
 	}
 
