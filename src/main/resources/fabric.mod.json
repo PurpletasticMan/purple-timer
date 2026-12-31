@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "purpletimer",
+  "version": "${version}",
+  "name": "Purple Timer",
+  "description": "A purple on-screen timer by PurpletasticMan.",
+  "authors": ["PurpletasticMan"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.purpletasticman.purpletimer.PurpleTimer"],
+    "client": ["com.purpletasticman.purpletimer.PurpleTimerClient"]
+  },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
+}
