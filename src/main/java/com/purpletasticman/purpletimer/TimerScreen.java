@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.Permissions;
 
 public class TimerScreen extends Screen {
     private static final int W = 300, H = 160, SIDE = 90;
@@ -34,8 +35,11 @@ public class TimerScreen extends Screen {
         }));
         addRenderableWidget(new FlatButton(left, top + H - 20, W - SIDE - 1, 20, "SETTINGS", config.dark(),
                 () -> minecraft.gui.setScreen(new SettingsScreen(this))));
-        FlatButton server = new FlatButton(split + 1, top + H - 20, SIDE - 1, 20, "SERVER", config.dark(), () -> {});
-        server.active = false; // coming later
+        FlatButton server = new FlatButton(split + 1, top + H - 20, SIDE - 1, 20, "SERVER", config.dark(),
+                () -> minecraft.gui.setScreen(new ServerScreen(this)));
+        // Only operators can use the server screen.
+        server.active = minecraft.player != null
+                && minecraft.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
         addRenderableWidget(server);
     }
 
